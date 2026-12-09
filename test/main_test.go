@@ -1,12 +1,17 @@
 package test
 
 import (
+	"os"
 	"testing"
 
 	"github.com/gruntwork-io/terratest/modules/terraform"
 	test_structure "github.com/gruntwork-io/terratest/modules/test-structure"
 	"github.com/stretchr/testify/assert"
 )
+
+// testGoogleProject is a project in the terraform automated testing folder. GOOGLE_CREDENTIALS is set by the
+// terratest workflow.
+const testGoogleProject = "compute-df9f"
 
 func TestTerraformCreateGCPMemstore(t *testing.T) {
 	t.Parallel()
@@ -20,7 +25,12 @@ func TestTerraformCreateGCPMemstore(t *testing.T) {
 		terraformOptions := terraform.WithDefaultRetryableErrors(t, &terraform.Options{
 			TerraformDir: testDirectory,
 			Vars: map[string]interface{}{
-				"google_region": "asia-southeast2",
+				"google_region":  "asia-southeast2",
+				"google_project": testGoogleProject,
+			},
+			// Passed as TF_VAR_* so the key never appears in logged command lines.
+			EnvVars: map[string]string{
+				"TF_VAR_google_credentials": os.Getenv("GOOGLE_CREDENTIALS"),
 			},
 		})
 
@@ -58,7 +68,12 @@ func TestTerraformCreateGCPMemstoreBasic(t *testing.T) {
 		terraformOptions := terraform.WithDefaultRetryableErrors(t, &terraform.Options{
 			TerraformDir: testDirectory,
 			Vars: map[string]interface{}{
-				"google_region": "asia-southeast2",
+				"google_region":  "asia-southeast2",
+				"google_project": testGoogleProject,
+			},
+			// Passed as TF_VAR_* so the key never appears in logged command lines.
+			EnvVars: map[string]string{
+				"TF_VAR_google_credentials": os.Getenv("GOOGLE_CREDENTIALS"),
 			},
 		})
 
