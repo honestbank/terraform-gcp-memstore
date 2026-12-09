@@ -22,10 +22,3 @@ provider "google" {
     "https://www.googleapis.com/auth/userinfo.email",
   ]
 }
-
-provider "google" {
-  alias       = "vpc"
-  project     = var.google_project
-  region      = var.google_region
-  credentials = var.google_credentials
-}
